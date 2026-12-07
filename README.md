@@ -174,22 +174,8 @@ Both agents are built with `langchain.agents.create_agent` on `qwen3:8b` via Oll
 6. **Create the member preference memory database** (used by `SearchKnowledgeBaseAgent`). The agent opens `app/data/sql/member_memory.db` when its module is imported and does not create the table itself, so `save_memory` and `search_memories` fail until the table exists:
 
    ```bash
-   uv run python - <<'EOF'
-   import sqlite3
-   conn = sqlite3.connect("app/data/sql/member_memory.db")
-   conn.execute("""
-       CREATE TABLE IF NOT EXISTS memories (
-           id         INTEGER PRIMARY KEY AUTOINCREMENT,
-           user_id    TEXT NOT NULL,
-           fact       TEXT NOT NULL,
-           created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-       )
-   """)
-   conn.commit()
-   EOF
+   uv run python create_db.py
    ```
-
-   Consider moving this into its own script (for example `create_memory_db.py`) alongside the other setup scripts.
 
 7. **Add the agent skills** (see [Project structure](#project-structure)). Skill files must be named `skill.md` (lowercase), as the loaders glob for that exact name.
 
